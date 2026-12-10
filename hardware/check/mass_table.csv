@@ -34,3 +34,4 @@ test_can,can,can,408.2,15.0,-0.0,127.0,60.7
 lift_servo_MG90S_lead,turret,buy,0.0,0.5,23.5,-6.0,128.7
 wrist_servo_lead,lift,buy,0.0,0.5,0.0,35.5,39.8
 turntable_servo_MG996R_lead,fixed,buy,0.0,0.5,-25.1,-25.1,0.5
+gripper_servo_SG90_lead,wrist,buy,0.0,0.5,-29.5,83.0,102.2
