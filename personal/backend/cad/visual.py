@@ -89,7 +89,7 @@ def mg996r_vis():
     hump = cyl(0, 0, 7.0, -5.0, -3.2)
     spline = star(3.0, 2.7, 25, -3.2, 0.0).cut(cyl(0, 0, 1.2, -2, 0.1))
     label = box(x0 + 3, x1 - 3, 9.85, 10.0, -40, -10)
-    wires = [cyl_dir((x1, (i - 1) * 1.4, -44.5), (1, 0, 0), 0.65, 10) for i in range(3)]
+    wires = [cyl_dir((x1, (i - 1) * 1.4, -39.5), (1, 0, 0), 0.65, 10) for i in range(3)]   # lead leaves the end face near the bottom
     return ([(body.union(tabs).union(hump), C["black"]), (spline, C["brass"]), (label, C["white"])]
             + list(zip(wires, (C["brown"], C["red"], C["orange_w"]))))
 
