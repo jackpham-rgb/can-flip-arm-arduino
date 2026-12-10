@@ -174,7 +174,7 @@ Testing the calibration, one move at a time:
 
 ```
 firmware/    robot/ (the run program), calibrate/ (setup), calibration record
-hardware/    step/ (CAD for SolidWorks or Fusion), stl/, print_plates/, Drawings.pdf, BOM, Assembly_Manual.pdf
+hardware/    stl/, print_plates/, Drawings.pdf, BOM, Assembly_Manual.pdf
 web/         the interactive pages
 docs/        wiring, LTspice circuit, bench test
 assets/      photos, videos, animations

@@ -87,7 +87,12 @@ def build_parts():
     put("gripper_frame", claw["gripper_frame_v2"][1], "Gripper frame v5: claw v4 frame with the outer tab post widened (6.8 mm wall).")
     put("finger_L", claw["finger_L_v2"][1], "Left finger v4: single-arm horn pocket.")
     put("finger_R", claw["finger_R_v2"][1], "Right finger v4.")
-    put("gripper_servo_SG90", claw["gripper_servo_SG90"][1])
+    import claw_v2 as CV2
+    import visual as V0
+    sg = V0.place(V0.micro_servo_vis(V0.C["sg90"], V0.C["white"]),
+                  M.trsf_axes((-CV2.PVX, CV2.PVY, CV2.SPL_TIP), (-1, 0, 0), (0, 0, -1)))   # same frame as claw_v2's SG90
+    put("gripper_servo_SG90", sg[0][0].union(sg[1][0]).union(sg[2][0]))                   # detailed: tab holes + slots, 21T spline
+    sg_lead = sg[3][0].union(sg[4][0]).union(sg[5][0])
     put("gripper_horn", claw["gripper_horn"][1])
     # bought parts in the same detail and place as the 3D robot page (servo lead exits, horns, bearings, axle screw)
     import visual as V
@@ -99,6 +104,8 @@ def build_parts():
                               note="Servo lead (flexible): drawn where it leaves the body"))
         else:
             put(name, wp)
+    parts.append(dict(name="gripper_servo_SG90_lead", group=by["gripper_servo_SG90"]["group"], shape=sg_lead, material="buy",
+                      mass=0.5, collide=sg_lead, note="Servo lead (flexible): drawn where it leaves the body"))
     return parts
 
 

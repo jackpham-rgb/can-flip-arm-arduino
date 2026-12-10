@@ -26,7 +26,7 @@ mass = {}
 with open(os.path.join(ROOT, "hardware/check/mass_table.csv")) as f:
     for r in csv.DictReader(f):
         mass[r["part"]] = float(r["mass_g"])
-mass.setdefault("tolerance_coupon", 10.81 * 1.27 * 0.60)   # not in the robot mass table: 10.81 cm3 (hardware/step/parts)
+mass.setdefault("tolerance_coupon", 10.81 * 1.27 * 0.60)   # not in the robot mass table: 10.81 cm3 (assembly_model/parts)
 
 # ------------------------------------------------------------------ concepts
 CONCEPTS = ["A: claw + wrist flip + turntable", "B: cradle flip + drag", "C: multi-DOF pincer arm", "D: mirror flip (diagonal axis)"]
@@ -259,7 +259,7 @@ L = ["# Bill of Materials: Can flipping robot arm (as built)", "",
 for pn, name, key, mat, q, what, why, alt in DESIGNED:
     L.append(f"| {pn} | {name} | {mat} | {q} | {mass.get(key, 0):.1f} | {what} | {why} | {alt} |")
 L += ["", f"Printed robot parts: **≈ {printed:.0f} g PETG** (+ ~15 % for supports/purge). "
-      "STL files: `hardware/step/parts/`. Part numbers match the Part C drawings.", "",
+      "STL files: `hardware/stl/`, STEP: `assembly_model/`. Part numbers match the Part C drawings.", "",
       "## Purchased parts", "",
       "| Part no. | Item | Spec | Qty | Source | Unit $ (EST) | Used for | Why we need it | Alternative → why not |",
       "|---|---|---|---:|---|---:|---|---|---|"]

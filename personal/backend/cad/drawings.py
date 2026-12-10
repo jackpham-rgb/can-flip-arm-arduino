@@ -272,7 +272,7 @@ def part_sheet(p, sheet_no, n_sheets):
     fig, ax, (tbx, tby) = new_sheet([("PART NO.", pno), ("TITLE", title), ("MATERIAL", p["material"] + ("  (cut from sheet)" if p["material"] == "silicone" else "  printed, 0.4 mm nozzle")),
                                      ("MASS", f"{MASS.get(p['name'], 0):.1f} g (CAD, 60 % fill)"), ("QTY", f"{qty} per robot"),
                                      ("SCALE", scale_label(s)), ("UNITS", "mm   ·   general tolerance ±0.2"),
-                                     ("SOURCE", "hardware/step/parts/" + p["name"] + ".step  (as built: personal/backend/cad/as_built.py)")], sheet_no, n_sheets)
+                                     ("SOURCE", "assembly_model/parts/" + p["name"] + ".step  (as built: personal/backend/cad/as_built.py)")], sheet_no, n_sheets)
     ax.text(12, SHEET_H - 14, f"{pno}  {title}", fontsize=11, weight="bold")
     place = {"front": (fx, fy), "top": (fx, fy + H * s + gap), "right": (fx + L * s + gap, fy)}
     for v, (ox, oy) in place.items():
@@ -368,7 +368,7 @@ def assembly_sheet(parts, sheet_no, n_sheets):
     s = 0.2
     fig, ax, (tbx, tby) = new_sheet([("PART NO.", "CA-000"), ("TITLE", "Can flipping robot arm (HOME pose)"),
                                      ("MASS", "≈ 571 g robot + 15 g can (CAD)"), ("SCALE", "1:5 (front, top)"),
-                                     ("UNITS", "mm"), ("SOURCE", "hardware/step/robot_assembly.step")], sheet_no, n_sheets)
+                                     ("UNITS", "mm"), ("SOURCE", "assembly_model/robot_assembly.step")], sheet_no, n_sheets)
     ax.text(12, SHEET_H - 14, "CA-000  Can flipping robot arm, as built, HOME pose (arm at START)", fontsize=11, weight="bold")
     fx, fy = 22.0, 76.0
     xf0, yf0, xf1, yf1 = ext["front"]

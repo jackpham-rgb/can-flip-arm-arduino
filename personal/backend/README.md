@@ -10,13 +10,13 @@ pip install -r personal/backend/requirements.txt cadquery      # CadQuery needs 
 | Script | Makes | Run after changing |
 |---|---|---|
 | `hardware/model.py` | (the parametric CAD: every part, tolerances `TOL`, kinematics) | — this is what you edit |
-| `hardware/export.py` | `hardware/step/` (assembly + parts STEP, Fusion sequence), `hardware/build/viewer_mesh.json` | the model |
+| `hardware/export.py` | `assembly_model/` (assembly + parts STEP, Fusion sequence), `hardware/build/viewer_mesh.json` | the model |
 | `hardware/check.py` | `hardware/check/` (collisions in 289 poses, landing, tip-over, masses, servo loads), ~5 min | the model |
 | `hardware/print_prep.py` | `hardware/print/` (STLs turned to their best bed face, preview, print table) | the model |
 | `hardware/drawings.py` | `docs/drawings/` (13 dimensioned sheets) | the model |
 | `hardware/export_claw.py` | `hardware/claw/` (claw-only STEP + arm motion file) | the model |
 | `hardware/fusion_claw/` | Fusion 360 script: close-up claw animation from `hardware/claw/claw.step` | — run inside Fusion |
-| `hardware/fusion_animate/` | Fusion 360 script: plays the firmware sequence on `hardware/step/robot_assembly.step` | — run inside Fusion |
+| `hardware/fusion_animate/` | Fusion 360 script: plays the firmware sequence on `assembly_model/robot_assembly.step` | — run inside Fusion |
 | `mech/mech_checks.py` | `hardware/check/mech_report.txt` + `mech_servo_duty.png`: 43 engineering checks (servo torque/speed by inverse dynamics, lift slider-crank, gears, can friction, dynamic stability, strength, power) | the model or the firmware |
 | `ee/ee_calcs.py` | `personal/EE/out/`, `personal/EE/ltspice/` (signals, current, ngspice runs if installed) | the firmware or the power design |
 | `sim/concept_a.py` | `sim/` (lift clearance, grip, loads, plots) | the firmware angles or times |

@@ -20,7 +20,7 @@ Each row says **why we need it** and **what else we considered**, so the list an
 | CA-403 | Finger, left | PETG | 1 | 8.3 | v4: mirror; pocket for the SG90 single-arm horn | As CA-402 | As CA-402 |
 | CA-404 | Can bumper | Silicone sheet | 1 | 0.1 | Cut from the pad sheet, glued to the gripper frame | Sets how deep the can sits in the gripper, so every grip and landing is the same | No stop → grip depth varies with how the can is placed |
 
-Printed robot parts: **≈ 284 g PETG** (+ ~15 % for supports/purge). STL files: `hardware/step/parts/`. Part numbers match the Part C drawings.
+Printed robot parts: **≈ 284 g PETG** (+ ~15 % for supports/purge). STL files: `hardware/stl/`, STEP: `assembly_model/`. Part numbers match the Part C drawings.
 
 ## Purchased parts
 
