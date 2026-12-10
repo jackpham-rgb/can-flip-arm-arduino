@@ -174,12 +174,15 @@ Testing the calibration, one move at a time:
 
 ```
 firmware/    robot/ (the run program), calibrate/ (setup), calibration record
+assembly_model/  STEP: full assembly, every part, servo and electronics models
 hardware/    stl/, print_plates/, Drawings.pdf, BOM, Assembly_Manual.pdf
 web/         the interactive pages
 docs/        wiring, LTspice circuit, bench test
 assets/      photos, videos, animations
 personal/    school hand-in, design notes, generator scripts, old prints
 ```
+
+3D model (STEP) folder: [assembly_model](https://github.com/jackpham-rgb/can-flip-arm-arduino/tree/claude/awesome-brahmagupta-i4dvbh/assembly_model)
 
 ## Credits
 
