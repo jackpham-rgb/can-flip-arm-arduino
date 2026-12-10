@@ -33,7 +33,7 @@ OLD_COMMIT = "674829a"            # the CAD the base was printed from (23 Nov)
 CACHE = os.path.join(HERE, "build", "old_base.step")
 CACHE_SERVO = os.path.join(HERE, "build", "old_mg996r.step")
 SERVO_DROP = 5.0                  # measured: the real MG996R spline sits 5 mm lower than the 23 Nov CAD (original_fixes.py)
-DROP = {"buck_XL4015", "tolerance_coupon", "start_button", "status_led"}   # button + LED now on the breadboard / Uno
+DROP = {"buck_XL4015", "tolerance_coupon", "start_button", "status_led", "dc_jack"}   # button + LED now on the breadboard / Uno
 
 
 def _old_base():
