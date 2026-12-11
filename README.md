@@ -23,13 +23,13 @@ One button press: the robot picks up an empty soda can, turns it upside down, an
 - #6-32 and #8-32 screws, silicone sheet, ~100 g of washers, removable tape
 - PETG filament (~0.35 kg), multimeter, calipers
 
-Full list: [hardware/BOM.md](hardware/BOM.md)
+Full list with part numbers and prices: [hardware/BOM.csv](hardware/BOM.csv)
 
 ## Step 1: Print the parts
 
 <!-- photo: assets/12_printing.jpg -->
 
-Tune the printer first. I printed on a used Creality CR-6 SE; how I brought it up to Bambu A1 level (repairs, Klipper, input shaping, calibration, upgrades, troubleshooting) is in [hardware/printer_cr6se.md](hardware/printer_cr6se.md).
+Tune the printer first. I printed on a used Creality CR-6 SE: new nozzle, belts and wheels tightened, PID and extruder steps calibrated, then a temperature tower, a flow test and a 20 mm cube. Dry the PETG (65 °C, 4 h) or it strings and the holes come out rough.
 
 STL files: [hardware/stl](hardware/stl). Ready-made plates: [hardware/print_plates](hardware/print_plates). PETG, 0.4 mm nozzle, 4 walls on screw posts. Print the carriage on its side.
 
@@ -80,10 +80,9 @@ I simulated the circuit before wiring it. Open [docs/ltspice/robot_power.asc](do
 <!-- photo: assets/13_bench_test.jpg -->
 
 1. Set the adapter to 5.8 V with a multimeter before connecting anything.
-2. Upload `personal/firmware/bench_test` and plug in one servo at a time.
+2. Upload `firmware/bench_test` and plug in one servo at a time.
 3. Never connect the 5.8 V rail to the Uno's 5V pin.
 
-Checklist: [docs/13_electronics_bench_test.md](docs/13_electronics_bench_test.md)
 
 ## Step 5: Assemble
 
@@ -173,12 +172,12 @@ Testing the calibration, one move at a time:
 ## Files
 
 ```
-firmware/    robot/ (the run program), calibrate/ (setup), calibration record
-hardware/    stl/, print_plates/, Drawings.pdf, BOM, Assembly_Manual.pdf
+firmware/    robot/ (the run program), calibrate/ (setup), bench_test/
+assembly_model/  STEP: full assembly, every part, servos, electronics
+hardware/    stl/, print_plates/, Drawings.pdf, BOM.csv, Assembly_Manual.pdf
 web/         the interactive pages
-docs/        wiring, LTspice circuit, bench test
+docs/        wiring diagram, schematic, LTspice circuit, images
 assets/      photos, videos, animations
-personal/    school hand-in, design notes, generator scripts, old prints
 ```
 
 ## Credits

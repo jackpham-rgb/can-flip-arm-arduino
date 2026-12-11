@@ -156,7 +156,7 @@ const ROOMS = [
 // ---------------- breadboard: the circuit's nets placed hole by hole (same data for the 2D mock-up and the 3D tray)
 // Board: HALF-SIZE 400-point breadboard (82.5 x 54.6 mm, like the user's): rows 1-30, columns a-e | gap | f-j
 // (each half-row of 5 holes is one node), + / - rails down both long sides (25 holes each, in groups of 5).
-// Nets from the circuit (personal/EE/ltspice/concept_a.asc, docs/04_wiring.md): 5V8 (servo +), GND, D4, D5, D6, D9, D10, D13.
+// Nets from the circuit (docs/ltspice/robot_power.asc, docs/04_wiring.md): 5V8 (servo +), GND, D4, D5, D6, D9, D10, D13.
 const BB = {
   rowsN: 30, cols: "abcdefghij", pitch: 2.54, railN: 25,
   // 3D placement on the tray (mm): long side along y, row 1 nearest the base. ONE rail pair only (the far one is snapped off):

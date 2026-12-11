@@ -28,15 +28,14 @@
 <main>
   <h1>Breadboard layout: circuit → mock-up → 3D</h1>
   <p class="sub">The same hole-by-hole layout drives this drawing and the breadboard on the <a href="robot.html">3D robot</a>. <a href="design.html">Design story ↗</a></p>
-  <div class="flow"><span>1 · Circuit (LTspice: <code>personal/EE/ltspice/concept_a.asc</code>) — nets 5V8, GND, D4, D5, D6, D9, D10, D13</span><span>→</span><span>2 · Breadboard mock-up (below): each net gets a rail or a column</span><span>→</span><span>3 · 3D: the same holes on the tray</span></div>
+  <div class="flow"><span>1 · Circuit (LTspice: <code>docs/ltspice/robot_power.asc</code>) — nets 5V8, GND, D4, D5, D6, D9, D10, D13</span><span>→</span><span>2 · Breadboard mock-up (below): each net gets a rail or a column</span><span>→</span><span>3 · 3D: the same holes on the tray</span></div>
 
   <h2>1 · The circuit (LTspice)</h2>
   <div class="card">
-    <p class="sub" style="margin:0 0 8px">Simulated in LTspice / ngspice before anything was wired: <code>personal/EE/ltspice/concept_a.asc</code> (schematic), <code>concept_a_run.cir</code> and <code>concept_a_stall.cir</code> (netlists: File → Open in LTspice, then Run). The breadboard below is this circuit, net for net.</p>
+    <p class="sub" style="margin:0 0 8px">Simulated in LTspice / ngspice before anything was wired: <code>docs/ltspice/robot_power.asc</code> (schematic), <code>robot_power_normal.cir</code>, <code>robot_power_stall.cir</code> and <code>robot_power_powerup.cir</code> (netlists: File → Open in LTspice, then Run). The breadboard below is this circuit, net for net.</p>
     <img src="../docs/wiring/schematic.png" alt="Schematic: LIZVOR adapter at 5.8 V → servo rail with 1000 µF; 9 V battery → Arduino; servo signals D9, D10, D6, D5; button D4 to GND; LED D13 through 220 Ω" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-      <figure style="margin:0"><img src="../personal/EE/out/spice_rail.png" alt="Simulated servo rail and Arduino voltage, normal run and MG996R stall" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption class="sub">Servo rail stays ≥ 5.5 V and the Arduino at 5.0 V, even in a stall: why the rails are fed by the buck and the Arduino has its own 9 V.</figcaption></figure>
-      <figure style="margin:0"><img src="../personal/EE/out/power_compare.png" alt="Power comparison: 5 V direct vs 12 V plus buck in normal, stall and power-up cases" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption class="sub">5 V direct vs 12 V + buck: the buck wins the stall and power-up cases.</figcaption></figure>
+      <figure style="margin:0"><img src="../docs/ltspice/power_asbuilt.png" alt="Simulated servo rail and Arduino voltage: normal run, MG996R stall, power-up" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff"><figcaption class="sub">As built: the adapter at 5.8 V feeds the servos directly (no buck). The Arduino stays at 5.0 V in every case because it has its own 9 V battery.</figcaption></figure>
     </div>
     <table style="margin-top:10px"><thead><tr><th>Circuit net</th><th>On the breadboard / board</th></tr></thead><tbody>
       <tr><td><b>+5V8</b> (V1 LIZVOR adapter +, set to 5.8 V)</td><td>terminal block → L+24 (+ rail, Uno side); the MG996R + on the terminal block</td></tr>
