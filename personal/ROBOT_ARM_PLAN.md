@@ -191,3 +191,34 @@ DUM-E is fiction, but it's a good brief for what makes a workshop arm useful and
 | Large, strong arm | No: desk scale, ~100 g payload, safe around hands | By design |
 
 Safety first for anything that works next to my hands: low payload, slow default speeds, soft joint limits, and a hardware E-stop.
+
+## 13. When it's off: folded, standing, or a lamp
+
+![Idle modes](arm_idle.png)
+
+*Idle modes (`backend/arm/idle.py`, same rigid geometry and spring checks as the animation; the script also checks that the folded claw really rests on its pad).*
+
+| Mode | How it holds with the power off | Design needs |
+|---|---|---|
+| **Folded** | Mechanically: the claw sits on a rubber pad on a cradle built into the base, so the weight goes into the base, not the servos | A cradle with a locating V or pins so it always parks in the same place; the parked pose doubles as the "home" calibration reference |
+| **Standing** | The counterbalance spring cancels the arm's weight, and joint friction holds it where it is (an Anglepoise lamp works the same way) | Spring sized for this pose; a little friction at each pitch joint (a wave washer or felt pad); a worm drive on J2 makes it fully self-locking |
+| **Lamp** | Same as standing; the lamp head weighs less than the claw, so the balance still holds | A lamp head on the tool changer: LED disc (5 V, about 1 to 3 W, warm white, high CRI), a shade and heat sink, powered through the pogo pins. The arm can aim the light at what the camera sees |
+
+Rules: every idle pose must pass the same spring-length and collision checks as the working poses, the arm must stay balanced (or rest on something) with the power cut, and it must reach each idle pose by a planned slow move, never by dropping.
+
+The spring check already caught one bad pose: an upright "standing" pose would have crushed the spring below its solid length, so standing leans slightly forward.
+
+## 14. The look
+
+A desk arm is in view all day, so it has to look like a designed object, not a pile of parts. Principles:
+
+- **Form follows the load.** Make the links deepest where the bending moment is highest (at the shoulder and elbow roots) and taper them toward the tip. The shape then explains itself and saves weight where it counts.
+- **Show the mechanism on purpose.** The belt, spring and parallelogram are the arm's character (like a steam engine's valve gear). Put them behind a clear or smoked cover, not hidden and not exposed to fingers.
+- **Hide everything else:** cables inside the links or in a single sleeve, fasteners countersunk or under caps, no breadboards or loose boards in sight.
+- **One family of shapes:** one fillet radius (for example 3 mm everywhere), one wall style, round joints with the same cap design at every axis.
+- **Two colours plus metal:** for example matte warm grey for the structure, one accent colour on the moving tool and the joint caps, and the steel of the shafts and balls. Print the structure in matte PETG or PLA+ with the layer lines running along the link.
+- **Proportion:** keep the upper arm and forearm the same length, and the base wide and low (it also keeps the centre of gravity inside the footprint). The folded pose should read as one neat silhouette.
+- **A face:** the camera on the wrist is the arm's "eye". Give it a ring light or a status LED, so it's clear when it's looking, listening or asleep (dim breathing light when parked).
+- **Quiet:** belt drives and slow, eased moves are quieter than servos snapping to positions; a quiet arm feels more finished.
+
+Sketch the look in CAD early, at full size, and print a cheap low-infill mock-up of the links before committing to the final parts.
