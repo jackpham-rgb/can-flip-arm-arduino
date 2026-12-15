@@ -2,6 +2,10 @@
 
 Goal: a desktop 6-axis arm, built mostly from the can-flipper's parts and scavenged spare parts, with a camera on it and, later, swappable tool heads. Approach it the way a mechanical engineer of the steam era would: get the mechanism right first (load paths, balance, leverage, stiffness), so the motors only have to do the small job left over. A good mechanism makes a weak motor look strong. A bad one makes a strong motor look weak.
 
+![Concept, side view](arm_concept.png)
+
+*Concept side view (`backend/arm/concept.py`): motor low with a belt, counterbalance spring, parallelogram elbow drive, camera on the wrist, tool changer.*
+
 ---
 
 ## 1. Engineering principles (do these before choosing motors)
@@ -132,3 +136,46 @@ Only what can't be scavenged. Prices are rough.
 - Keep the logic supply separate from the servo supply and always join the grounds.
 - Plan the cables in CAD, not at the end.
 - Check every pose for collisions (`check.py` sweep), not just home and target.
+
+## 11. How it compares
+
+Figures are approximate (from memory of public listings and project pages); check current prices before buying anything.
+
+| Arm | Axes | Reach / payload | Drive | Cost | Open source | Camera / AI |
+|---|---|---|---|---|---|---|
+| **Mine (this plan)** | 6 + gripper, swappable tools | ~300 mm / ~100 g | Servos, belt reduction, counterbalance, motors near the base | ~$75 to $130 on top of the parts I have | Yes (mine) | Eye-in-hand camera, OpenCV |
+| MeArm | 4 | ~150 mm / ~20 g | 4 x SG90, direct | ~$50 | Yes | No |
+| LeRobot SO-100 / SO-101 | 5 + gripper | ~300 mm / ~200 g | Serial bus servos, direct | ~$120 to $250 per arm | Yes | Cameras, imitation learning (Hugging Face) |
+| BCN3D Moveo | 5 + gripper | ~450 mm / ~0.5 kg | NEMA 17 steppers, belts, planetary gears | ~$400 in parts | Yes | No |
+| Thor | 6 | ~450 mm / ~0.75 kg | Steppers, belts, gears | ~$350 to $500 in parts | Yes | No |
+| PAROL6 | 6 | ~440 mm / ~1 kg | Steppers + planetary gearboxes | ~$1,000 kit | Yes | Add-on |
+| Annin AR4 | 6 | ~630 mm / ~2 kg+ | Steppers with encoders, gearboxes | ~$2,000+ | Yes | Add-on vision |
+| myCobot 280 | 6 | 280 mm / 250 g | Integrated servo joints | ~$600 to $900 | Partly | Camera add-ons |
+| Dobot Magician | 4 | 320 mm / 500 g | Steppers, parallelogram | ~$1,500 | No | Add-on |
+| UFactory Lite 6 | 6 | 440 mm / 600 g | Harmonic-style joints | ~$3,500 | No | Add-on |
+
+**Where mine wins:** cost (mostly scavenged), the counterbalance and parallelogram (most hobby servo arms put every motor at its joint and fight gravity, which is why they sag and jitter), and the tool changer, which almost none of the hobby arms have.
+
+**Where it loses:** payload and reach (hobby servos, PETG links), accuracy (servo pots and backlash: a few mm at the tip until encoders are added), and speed. The stepper arms (Moveo, Thor, PAROL6, AR4) are stiffer and stronger but cost 5 to 20 times more and need more work.
+
+**What to borrow from them:**
+- From **SO-100/101**: the leader-follower setup (a second, passive arm you move by hand, recording the motions) and their open training tools for camera-based learning.
+- From **Dobot / palletisers**: the parallelogram, which keeps the tool level for free.
+- From **PAROL6 / AR4**: encoders on every joint and proper gearboxes once the servo version reaches its limits.
+
+## 12. The DUM-E idea (the workshop arm in Iron Man), desk version
+
+DUM-E is fiction, but it's a good brief for what makes a workshop arm useful and likeable. A desk version of the *idea* (my own design, not a copy of the movie prop):
+
+| DUM-E trait | Real equivalent for my arm | Feasible? |
+|---|---|---|
+| Watches you work and reacts | Camera + face / hand tracking (OpenCV, MediaPipe): the arm turns toward you | Yes, phase 5 |
+| Hands you tools | Fixed tool tray at known positions + gripper; "hand me the screwdriver" by voice or a button per tool | Yes, with a tray of known slots |
+| Holds things for you (the "third hand") | Hold-position mode: the counterbalance plus self-locking joints let it hold a part steady while you solder | Yes, the counterbalance makes this easy |
+| Expressive body language | Small "gesture" moves: nod (J5), shake (J4), look up when called | Yes, cheap and makes it feel alive |
+| Responds to voice | Wake word + a few commands on the laptop (offline speech recognition) | Yes |
+| Moves around the shop on a base | Out of scope; maybe a rail later using the LM6UU + 6 mm rods as a linear axis | Later |
+| Fire extinguisher duty | No: keep a real extinguisher on the wall | No |
+| Large, strong arm | No: desk scale, ~100 g payload, safe around hands | By design |
+
+Safety first for anything that works next to my hands: low payload, slow default speeds, soft joint limits, and a hardware E-stop.
