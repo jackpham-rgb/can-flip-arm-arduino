@@ -6,6 +6,18 @@ Goal: a desktop 6-axis arm, built mostly from the can-flipper's parts and scaven
 
 *Concept side view (`backend/arm/concept.py`): motor low with a belt, counterbalance spring, parallelogram elbow drive, camera on the wrist, tool changer.*
 
+![Pick and place](arm_concept.gif)
+
+*Pick and place, side view (`backend/arm/animate.py`). Physics rules the script checks on every frame:*
+- *links are rigid: lengths never change, and the elbow drive is a true parallelogram (its rod stays exactly the upper-arm length)*
+- *the belt stays on both pulleys, and the motor pulley turns 3 times for each shoulder turn*
+- *the spring only stretches between two fixed points and never gets shorter than its solid length*
+- *the can moves only while it's gripped and otherwise rests on the table*
+- *the fingers close onto the can's sides and never pass into it*
+- *speeds ease in and out, and the loop ends where it starts, so nothing jumps*
+
+The same rule goes for the real design: nothing appears, grows or shrinks out of nowhere. Every part has a mass in the torque table and a place in the collision check.
+
 ---
 
 ## 1. Engineering principles (do these before choosing motors)
