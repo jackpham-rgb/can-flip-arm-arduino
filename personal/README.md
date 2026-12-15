@@ -1,7 +1,7 @@
 # personal/ (offline backup, not part of the public repo)
 
 Everything behind the can-flipping robot that readers don't need, kept for the next project: turning this
-hardware into a full robotic arm (more joints, inverse kinematics, a real controller).
+hardware into a full robotic arm (more joints, inverse kinematics, a real controller). The plan: `ROBOT_ARM_PLAN.md`.
 
 | Folder | What | Useful for the arm project |
 |---|---|---|
