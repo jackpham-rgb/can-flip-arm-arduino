@@ -10,6 +10,7 @@ hardware into a full robotic arm (more joints, inverse kinematics, a real contro
 | `backend/ee/`, `EE/` | Power analysis, LTspice / ngspice (as built: adapter 5.8 V, no buck) | Re-size the supply for more servos |
 | `firmware/` | Firmware experiments beyond the run program | |
 | `moved_from_public/` | Leftovers taken out of the public folders (unused animation, Fusion sequence data) | |
+| `NEXT_STEPS.md` | Resume bullets, portfolio layout, which parts go into the arm | |
 | `public_notes/` | The docs taken out of the public repo: wiring list, bench test, calibration record, BOM.md, printer guide (CR-6 SE to A1 level), check reports, single drawing sheets, manual pages | Reference |
 | `school/` | ME 2331/L hand-in: report, RTM, concepts, decision matrices | |
 | `journal/`, `journal_drafts/` | Design notes and drafts | Lessons learned |
