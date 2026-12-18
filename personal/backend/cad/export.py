@@ -69,7 +69,7 @@ def main():
         seq.append(dict(label=label, attached=attached, **{k: round(v, 3) for k, v in j.items()}, **cmd))
     json.dump(dict(pivot_x=M.P["pivot_x"], pivot_y=M.P["pivot_y"], grip_z=M.P["grip_z"],
                    lift_servo_tip=M.P["lift_servo_tip"], lift_theta0=M.P["lift_theta0"], samples=seq),
-              open(os.path.join(OUT, "fusion_sequence.json"), "w"), indent=0)
+              open(os.path.join(ROOT, "personal", "moved_from_public", "fusion_sequence.json"), "w"), indent=0)
     mesh["sequence"] = seq
     json.dump(mesh, open(os.path.join(BUILD, "viewer_mesh.json"), "w"), separators=(",", ":"))
     print(f"exported {len(parts)} parts; groups: {', '.join(groups)}; "

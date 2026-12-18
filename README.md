@@ -4,8 +4,9 @@ One button press: the robot picks up an empty soda can, turns it upside down, an
 
 [See it in 3D, every cable drawn](https://jackpham-rgb.github.io/can-flip-arm-arduino/web/robot.html)
 
-<!-- photo: assets/01_finished_robot.jpg -->
-![The robot flipping the can over the target](docs/report_img/cad_flip.png)
+![The finished robot doing one full run](assets/full_run.gif)
+
+*The finished robot: one full run, from grip to release.*
 
 **Sequence (9.2 s):** grip, lift 10 mm, turn 90 degrees, flip 180 degrees, lower, release, raise, open.
 **LED:** off at home, flashing while working, off when done, steady while going home.
@@ -151,7 +152,7 @@ Testing the calibration, one move at a time:
 
 ## Step 8: Upload and run
 
-<!-- video: assets/full_run (the finished robot, one full run) -->
+![One full run](assets/full_run.gif)
 
 1. Paste the 9 numbers into the top of `firmware/robot/robot.ino` and upload it.
 2. Can on the start mark, press START.
